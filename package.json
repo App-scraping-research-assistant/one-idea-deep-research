@@ -1,0 +1,30 @@
+{
+  "name": "one-idea-deep-research",
+  "version": "0.1.0",
+  "description": "Mirrors n8n Workflow E: every 3 days at 6:30 AM EDT, runs the last 3 days of Finalized ideas through a 2-pass Gemini deep-research loop (Pass H1 selector + Pass H2 deep synthesis), posts a presentation-quality Notion document covering all 12 founder-memo questions, appends to One and Only Idea tab.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "start:once": "node dist/index.js --once",
+    "dev": "tsx src/index.ts",
+    "dev:once": "tsx src/index.ts --once",
+    "lint": "tsc --noEmit"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@google-cloud/vertexai": "^1.9.0",
+    "@notionhq/client": "^2.2.15",
+    "apify-client": "^2.10.0",
+    "dotenv": "^16.4.5",
+    "googleapis": "^144.0.0",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "@types/node-cron": "^3.0.11",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  }
+}
